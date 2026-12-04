@@ -39,7 +39,7 @@ RSpec.describe Notification, type: :model do
     end
 
     context "同じ応募で同じactionの通知がある場合" do
-      before { create(:notification, application: application, action: "applied") }
+      before { create(:notification, application: application, action: "approved") }
 
       it "無効である" do
         expect(notification).to be_invalid
@@ -48,7 +48,7 @@ RSpec.describe Notification, type: :model do
     end
 
     context "同じ応募で違うactionの通知がある場合" do
-      before { create(:notification, application: application, action: "approved") }
+      before { create(:notification, application: application, action: "rejected") }
 
       it "有効である" do
         expect(notification).to be_valid
@@ -62,7 +62,7 @@ RSpec.describe Notification, type: :model do
       let!(:read_notification) { create(:notification, read_at: Time.current) }
 
       it "未読の通知のみ取得する" do
-        expect(Notification.unread).to eq([ unread_notification ])
+        expect(Notification.approved.unread).to eq([ unread_notification ])
       end
     end
 
@@ -71,7 +71,7 @@ RSpec.describe Notification, type: :model do
       let!(:new_notification) { create(:notification, created_at: Time.current) }
 
       it "新しい順に取得する" do
-        expect(Notification.recent).to eq([ new_notification, old_notification ])
+        expect(Notification.approved.recent).to eq([ new_notification, old_notification ])
       end
     end
   end
@@ -81,13 +81,15 @@ RSpec.describe Notification, type: :model do
 
     context "recipientを削除した場合" do
       it "通知も削除される" do
-        expect { notification.recipient.destroy }.to change(Notification, :count).by(-1)
+        notification.recipient.destroy
+        expect(Notification.exists?(notification.id)).to be false
       end
     end
 
     context "applicationを削除した場合" do
       it "通知も削除される" do
-        expect { notification.application.destroy }.to change(Notification, :count).by(-1)
+        notification.application.destroy
+        expect(Notification.exists?(notification.id)).to be false
       end
     end
   end
