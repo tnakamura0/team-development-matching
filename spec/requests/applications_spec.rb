@@ -20,6 +20,10 @@ RSpec.describe "Applications", type: :request do
         expect { apply }.not_to change(Application, :count)
         expect(response).to redirect_to(new_session_path)
       end
+
+      it "通知は作成されない" do
+        expect { apply }.not_to change(Notification, :count)
+      end
     end
 
     context "募集者以外でログインしている場合" do
@@ -29,6 +33,12 @@ RSpec.describe "Applications", type: :request do
         expect { apply }.to change(Application, :count).by(1)
         expect(Application.last.user).to eq(other_user)
         expect(Application.last.status).to eq("pending")
+      end
+
+      it "募集者にappliedの通知が1件作成される" do
+        expect { apply }.to change(Notification, :count).by(1)
+        expect(Notification.last.recipient).to eq(owner)
+        expect(Notification.last.action).to eq("applied")
       end
 
       it "募集詳細画面に戻り、完了メッセージが表示される" do
@@ -45,6 +55,10 @@ RSpec.describe "Applications", type: :request do
         it "応募は作成されない" do
           expect { apply }.not_to change(Application, :count)
         end
+
+        it "通知は作成されない" do
+          expect { apply }.not_to change(Notification, :count)
+        end
       end
     end
 
@@ -53,6 +67,10 @@ RSpec.describe "Applications", type: :request do
 
       it "リクエストを直接送っても応募は作成されない" do
         expect { apply }.not_to change(Application, :count)
+      end
+
+      it "通知は作成されない" do
+        expect { apply }.not_to change(Notification, :count)
       end
     end
   end
@@ -68,6 +86,10 @@ RSpec.describe "Applications", type: :request do
         expect(application.reload.status).to eq("pending")
         expect(response).to redirect_to(new_session_path)
       end
+
+      it "通知は作成されない" do
+        expect { approve }.not_to change(Notification, :count)
+      end
     end
 
     context "募集者本人の場合" do
@@ -80,6 +102,12 @@ RSpec.describe "Applications", type: :request do
 
         follow_redirect!
         expect(response.body).to include("承認しました")
+      end
+
+      it "応募者にapprovedの通知が1件作成される" do
+        expect { approve }.to change(Notification, :count).by(1)
+        expect(Notification.last.recipient).to eq(other_user)
+        expect(Notification.last.action).to eq("approved")
       end
 
       context "残り枠が0の場合" do
@@ -96,6 +124,10 @@ RSpec.describe "Applications", type: :request do
           follow_redirect!
           expect(response.body).to include("残り枠がないため承認できません")
         end
+
+        it "通知は作成されない" do
+          expect { approve }.not_to change(Notification, :count)
+        end
       end
     end
 
@@ -106,6 +138,10 @@ RSpec.describe "Applications", type: :request do
         approve
         expect(application.reload.status).to eq("pending")
         expect(response).to have_http_status(:not_found)
+      end
+
+      it "通知は作成されない" do
+        expect { approve }.not_to change(Notification, :count)
       end
     end
   end
@@ -121,6 +157,10 @@ RSpec.describe "Applications", type: :request do
         expect(application.reload.status).to eq("pending")
         expect(response).to redirect_to(new_session_path)
       end
+
+      it "通知は作成されない" do
+        expect { reject }.not_to change(Notification, :count)
+      end
     end
 
     context "募集者本人の場合" do
@@ -134,6 +174,12 @@ RSpec.describe "Applications", type: :request do
         follow_redirect!
         expect(response.body).to include("見送りました")
       end
+
+      it "応募者にrejectedの通知が1件作成される" do
+        expect { reject }.to change(Notification, :count).by(1)
+        expect(Notification.last.recipient).to eq(other_user)
+        expect(Notification.last.action).to eq("rejected")
+      end
     end
 
     context "募集者以外の場合" do
@@ -143,6 +189,10 @@ RSpec.describe "Applications", type: :request do
         reject
         expect(application.reload.status).to eq("pending")
         expect(response).to have_http_status(:not_found)
+      end
+
+      it "通知は作成されない" do
+        expect { reject }.not_to change(Notification, :count)
       end
     end
   end

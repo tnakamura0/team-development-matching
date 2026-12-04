@@ -15,6 +15,10 @@ class Application < ApplicationRecord
   validate :must_be_pending, on: :update
   validate :positions_must_remain, on: :update
 
+  # after_commitにすると通知の作成に失敗しても応募や状態変更だけが保存されるため、after_createとafter_updateを使用
+  after_create :notify_recruiter
+  after_update :notify_applicant, if: :saved_change_to_status?
+
   def approve
     update(status: :approved)
   end
@@ -24,6 +28,14 @@ class Application < ApplicationRecord
   end
 
   private
+
+  def notify_recruiter
+    notifications.create!(recipient: recruitment.user, action: :applied)
+  end
+
+  def notify_applicant
+    notifications.create!(recipient: user, action: status)
+  end
 
   def must_be_pending
     if status_changed? && status_was != "pending"

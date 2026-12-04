@@ -1,12 +1,12 @@
 FactoryBot.define do
   factory :notification do
     association :application
-    recipient { application.recruitment.user }
-    action { "applied" }
+    recipient { application.user }
+    action { "approved" }
 
-    trait :approved do
-      recipient { application.user }
-      action { "approved" }
+    trait :applied do
+      recipient { application.recruitment.user }
+      action { "applied" }
     end
 
     trait :rejected do
