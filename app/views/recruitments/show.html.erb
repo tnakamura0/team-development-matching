@@ -128,6 +128,20 @@
       </div>
     </div>
 
+    <%= link_to x_share_url(
+          text: t(".share_on_x.text", title: "#{@recruitment.title}"),
+          url: recruitment_url(@recruitment),
+          hashtags: t(".share_on_x.hashtags"),
+        ),
+        target: "_blank",
+        rel: "noopener noreferrer",
+        class: "mt-4 inline-flex items-center gap-2 rounded-lg bg-x-black px-4 py-2 text-text-inverse hover:bg-x-black-hover" do %>
+      <%= image_tag "brands/x-logo.svg",
+          alt: "X",
+          class: "size-5" %>
+      <span><%= t(".share_on_x.label") %></span>
+    <% end %>
+
     <div class="mt-4">
       <% if !authenticated? %>
         <div class="p-4 bg-background border border-border rounded-lg space-y-5">
