@@ -1,4 +1,7 @@
 ja:
+  meta_tags:
+    description: "チーム開発を行う仲間を見つけよう！"
+
   shared:
     header:
       create_recruitment: "+募集を作成"

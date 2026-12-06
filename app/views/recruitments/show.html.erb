@@ -1,3 +1,7 @@
+<% content_for :og_title, @recruitment.title %>
+<% content_for :og_description, truncate(@recruitment.body, length: 100) %>
+<% content_for :og_url, recruitment_url(@recruitment) %>
+
 <% breadcrumb :show_recruitment, @recruitment %>
 
 <div class="space-y-5">
