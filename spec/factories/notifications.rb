@@ -4,14 +4,12 @@ FactoryBot.define do
     recipient { application.user }
     action { "approved" }
 
-    trait :applied do
-      recipient { application.recruitment.user }
-      action { "applied" }
+    trait :rejected do
+      action { "rejected" }
     end
 
-    trait :rejected do
-      recipient { application.user }
-      action { "rejected" }
+    trait :read do
+      read_at { Time.current }
     end
   end
 end
