@@ -39,7 +39,7 @@ RSpec.describe Notification, type: :model do
     end
 
     context "同じ応募で同じactionの通知がある場合" do
-      before { create(:notification, application: application, action: "applied") }
+      before { create(:notification, application: application, action: "approved") }
 
       it "無効である" do
         expect(notification).to be_invalid
@@ -48,7 +48,7 @@ RSpec.describe Notification, type: :model do
     end
 
     context "同じ応募で違うactionの通知がある場合" do
-      before { create(:notification, application: application, action: "approved") }
+      before { create(:notification, :rejected, application:) }
 
       it "有効である" do
         expect(notification).to be_valid
@@ -57,9 +57,12 @@ RSpec.describe Notification, type: :model do
   end
 
   describe "scope" do
+    let(:application) { create(:application) }
+    let(:applied_notification) { application.notifications.find_by!(action: :applied) }
+
     describe ".unread" do
-      let!(:unread_notification) { create(:notification) }
-      let!(:read_notification) { create(:notification, read_at: Time.current) }
+      let!(:unread_notification) { applied_notification }
+      let!(:read_notification) { create(:notification, :read, application:) }
 
       it "未読の通知のみ取得する" do
         expect(Notification.unread).to eq([ unread_notification ])
@@ -67,8 +70,8 @@ RSpec.describe Notification, type: :model do
     end
 
     describe ".recent" do
-      let!(:old_notification) { create(:notification, created_at: 1.day.ago) }
-      let!(:new_notification) { create(:notification, created_at: Time.current) }
+      let!(:old_notification) { applied_notification.tap { it.update!(created_at: 1.day.ago) } }
+      let!(:new_notification) { create(:notification, application:) }
 
       it "新しい順に取得する" do
         expect(Notification.recent).to eq([ new_notification, old_notification ])
@@ -81,13 +84,15 @@ RSpec.describe Notification, type: :model do
 
     context "recipientを削除した場合" do
       it "通知も削除される" do
-        expect { notification.recipient.destroy }.to change(Notification, :count).by(-1)
+        notification.recipient.destroy
+        expect(Notification.exists?(notification.id)).to be false
       end
     end
 
     context "applicationを削除した場合" do
       it "通知も削除される" do
-        expect { notification.application.destroy }.to change(Notification, :count).by(-1)
+        notification.application.destroy
+        expect(Notification.exists?(notification.id)).to be false
       end
     end
   end
