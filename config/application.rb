@@ -46,5 +46,6 @@ module App
       g.helper_specs false
     end
     config.i18n.default_locale = :ja
+    config.time_zone = "Tokyo"
   end
 end

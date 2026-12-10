@@ -12,6 +12,15 @@ ja:
       notifications: "通知"
       menu: "メニュー"
 
+  notifications:
+    index:
+      title: "通知"
+      empty_message: "通知はありません"
+      messages:
+        applied: "%{name}さんが「%{title}」に応募しました"
+        approved: "%{name}さんが「%{title}」への応募を承認しました"
+        rejected: "%{name}さんが「%{title}」への応募を見送りました"
+
   recruitments:
     recruitment:
       accepting: "募集中"
@@ -103,3 +112,4 @@ ja:
     edit_recruitment: 募集編集
     mypage: マイページ
     edit_profile: プロフィール編集
+    notifications: 通知一覧
