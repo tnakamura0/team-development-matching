@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   # resources :passwords, param: :token
   resource :sign_up, only: [ :show, :create ]
   resources :users, only: [ :show, :edit, :update ]
+  resources :notifications, only: [ :index ]
   resources :recruitments, only: [ :index, :show, :new, :create, :edit, :update, :destroy ] do
     resources :applications, only: [ :create ] do
       member do

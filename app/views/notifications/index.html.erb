@@ -1,0 +1,25 @@
+<% breadcrumb :notifications %>
+
+<h1 class="page-title"><%= t(".title") %></h1>
+
+<div class="my-5">
+  <% if @notifications.present? %>
+    <ul class="space-y-3">
+      <% @notifications.each do |notification| %>
+        <% application = notification.application %>
+        <% recruitment = application.recruitment %>
+        <%# applied: 応募者から、approved/rejected: 募集者から %>
+        <% sender = notification.applied? ? application.user : recruitment.user %>
+        <li>
+          <%= link_to recruitment_path(recruitment), class: "card block p-4 hover:bg-surface-hover" do %>
+            <p class="font-medium"><%= sender.name %></p>
+            <p class="mt-1 text-text-secondary"><%= t(".messages.#{notification.action}", title: recruitment.title) %></p>
+            <p class="mt-1 text-sm text-text-muted"><%= notification.created_at.strftime("%Y/%m/%d %H:%M") %></p>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p><%= t(".empty_message") %></p>
+  <% end %>
+</div>
