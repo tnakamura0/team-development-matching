@@ -10,6 +10,19 @@ RSpec.describe "Notifications", type: :request do
   let(:recruitment) { create(:recruitment, user: owner) }
   let(:application) { create(:application, recruitment:, user: applicant) }
 
+  # 送信者は通知の種類によりapplication.userかrecruitment.userのどちらかしか使わない。
+  # 1種類の通知だけのテストでは片方が「不要なeager loading」と判定されるため、このspecでのみ許可する
+  around do |example|
+    bullet_safelists = [
+      { type: :unused_eager_loading, class_name: "Application", association: :user },
+      { type: :unused_eager_loading, class_name: "Recruitment", association: :user }
+    ]
+    bullet_safelists.each { Bullet.add_safelist(it) }
+    example.run
+  ensure
+    bullet_safelists.each { Bullet.delete_safelist(it) }
+  end
+
   describe "GET /notifications" do
     context "未ログインの場合" do
       it "ログイン画面にリダイレクトされる" do
