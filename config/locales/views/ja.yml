@@ -1,4 +1,7 @@
 ja:
+  meta_tags:
+    description: "チーム開発を行う仲間を見つけよう！"
+
   shared:
     header:
       create_recruitment: "+募集を作成"
@@ -43,6 +46,15 @@ ja:
       rejected_description: "今回はお見送りとなりました。"
       application_conditions: "応募条件"
       approved_count: "（%{count}名承認済み）"
+      share_on_x:
+        label: "で共有"
+        text: |-
+          %{title}
+
+          チーム開発メンバー募集中！
+        hashtags:
+          - RUNTEQ
+          - チーム開発
       login_to_apply: "応募するには"
       login_to_apply_suffix: "してください。"
       apply: "応募する"
