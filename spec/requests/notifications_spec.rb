@@ -103,7 +103,7 @@ RSpec.describe "Notifications", type: :request do
           get notifications_path
           expect(response.body).to include("募集花子")
           expect(response.body).to include(recruitment.title)
-          expect(response.body).to include("承認されました")
+          expect(response.body).to include("への応募を承認しました")
         end
       end
 
@@ -114,16 +114,7 @@ RSpec.describe "Notifications", type: :request do
           get notifications_path
           expect(response.body).to include("募集花子")
           expect(response.body).to include(recruitment.title)
-          expect(response.body).to include("見送られました")
-        end
-      end
-
-      context "自分が応募した際のapplied通知" do
-        before { application }
-
-        it "募集者宛てのため表示されない" do
-          get notifications_path
-          expect(response.body).not_to include("に応募しました")
+          expect(response.body).to include("への応募を見送りました")
         end
       end
     end

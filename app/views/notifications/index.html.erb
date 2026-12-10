@@ -12,8 +12,7 @@
         <% sender = notification.applied? ? application.user : recruitment.user %>
         <li>
           <%= link_to recruitment_path(recruitment), class: "card block p-4 hover:bg-surface-hover" do %>
-            <p class="font-medium"><%= sender.name %></p>
-            <p class="mt-1 text-text-secondary"><%= t(".messages.#{notification.action}", title: recruitment.title) %></p>
+            <p><%= t(".messages.#{notification.action}", name: sender.name, title: recruitment.title) %></p>
             <p class="mt-1 text-sm text-text-muted"><%= notification.created_at.strftime("%Y/%m/%d %H:%M") %></p>
           <% end %>
         </li>

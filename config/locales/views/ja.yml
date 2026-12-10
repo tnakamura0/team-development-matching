@@ -14,9 +14,9 @@ ja:
       title: "通知"
       empty_message: "通知はありません"
       messages:
-        applied: "「%{title}」に応募しました"
-        approved: "「%{title}」への応募が承認されました"
-        rejected: "「%{title}」への応募が見送られました"
+        applied: "%{name}さんが「%{title}」に応募しました"
+        approved: "%{name}さんが「%{title}」への応募を承認しました"
+        rejected: "%{name}さんが「%{title}」への応募を見送りました"
 
   recruitments:
     recruitment:
