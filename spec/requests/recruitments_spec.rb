@@ -164,6 +164,16 @@ RSpec.describe "Recruitments", type: :request do
         expect(response).to have_http_status(:not_found)
       end
     end
+
+    it "募集ごとのOGPメタデータが設定される" do
+      get recruitment_path(recruitment)
+
+      html = Nokogiri::HTML(response.body)
+
+      expect(html.at_css('meta[property="og:title"]')["content"]).to eq(recruitment.title)
+      expect(html.at_css('meta[property="og:description"]')["content"]).to eq(recruitment.body.truncate(100))
+      expect(html.at_css('meta[property="og:url"]')["content"]).to eq(recruitment_url(recruitment))
+    end
   end
 
   describe "GET /recruitments/:id/edit" do
