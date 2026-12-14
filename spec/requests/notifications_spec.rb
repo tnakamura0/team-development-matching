@@ -64,18 +64,18 @@ RSpec.describe "Notifications", type: :request do
       end
 
       context "複数の通知があるとき" do
-        let(:old_recruitment) { create(:recruitment, user: owner, title: "古い募集") }
-        let(:new_recruitment) { create(:recruitment, user: owner, title: "新しい募集") }
+        let(:old_recruitment) { create(:recruitment, user: owner, title: "古い応募が来た募集") }
+        let(:new_recruitment) { create(:recruitment, user: owner, title: "新しい応募が来た募集") }
 
         before do
-          # old_recuruitmentを1日前に戻す
+          # テスト実行時の1日前の日付で応募する
           travel_to(1.day.ago) { create(:application, recruitment: old_recruitment, user: applicant) }
           create(:application, recruitment: new_recruitment, user: applicant)
         end
 
         it "新着順で表示される" do
           get notifications_path
-          expect(response.body.index("新しい募集")).to be < response.body.index("古い募集")
+          expect(response.body.index("新しい応募が来た募集")).to be < response.body.index("古い応募が来た募集")
         end
       end
 
