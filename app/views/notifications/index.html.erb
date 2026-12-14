@@ -13,7 +13,7 @@
         <li>
           <%= link_to recruitment_path(recruitment), class: "card block p-4 hover:bg-surface-hover" do %>
             <p><%= t(".messages.#{notification.action}", name: sender.name, title: recruitment.title) %></p>
-            <p class="mt-1 text-sm text-text-muted"><%= notification.created_at.strftime("%Y/%m/%d %H:%M") %></p>
+            <p class="mt-1 text-sm text-text-muted"><%= l(notification.created_at) %></p>
           <% end %>
         </li>
       <% end %>

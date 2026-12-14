@@ -1,4 +1,11 @@
 ja:
+  date:
+    formats:
+      default: "%Y/%m/%d"
+  time:
+    formats:
+      default: "%Y/%m/%d %H:%M"
+
   meta_tags:
     description: "チーム開発を行う仲間を見つけよう！"
 
