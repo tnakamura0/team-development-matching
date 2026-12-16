@@ -17,6 +17,14 @@ if Rails.env.development?
     user.required_status = "basic_step_completed"
   end
 
+  # 開発環境用応募者アカウント
+  User.find_or_create_by!(email_address: "applicant@example.com") do |user|
+    user.name = "応募花子"
+    user.period = 76
+    user.password = "password"
+    user.required_status = "basic_step_completed"
+  end
+
   # 開発環境用募集データ
   recruitments = [
     {

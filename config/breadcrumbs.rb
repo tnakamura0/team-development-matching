@@ -26,3 +26,8 @@ crumb :edit_profile do |user|
   link t("breadcrumbs.edit_profile"), edit_user_path(user)
   parent :mypage, user
 end
+
+crumb :notifications do
+  link t("breadcrumbs.notifications"), notifications_path
+  parent :recruitments
+end
